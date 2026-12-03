@@ -46,6 +46,29 @@
             <p>StudySphere is a student productivity platform being developed to help university students manage academic responsibilities more easily.</p>
             <p class="development-note">This is an early front-end preview. Account and task-management features are still in development.</p>
         </section>
+        <section id="add-task" class="task-section container">
+            <h2>Add a Study Task</h2>
+            <form id="task-form">
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name" name="task-name" required>
+
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="deadline">Deadline:</label>
+                <input type="date" id="deadline" name="deadline" required>
+
+                <label for="priority">Priority:</label>
+                <select id="priority" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="button" disabled title="Task saving will be available after backend integration">Add Task (coming soon)</button>
+            </form>
+            <p class="development-note">Task saving will be enabled when the backend is connected.</p>
+        </section>
     </main>
 
     <footer>
