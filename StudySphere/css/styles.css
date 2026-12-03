@@ -22,3 +22,22 @@ footer{
     text-align: center;
     padding: 15px;
 }
+
+#add-task{
+   max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px; 
+}
+#task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#task-form input,
+#task-form select,
+#task-form button {
+    padding: 10px;
+}
