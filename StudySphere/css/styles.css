@@ -133,3 +133,37 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Frontend preview of the task-creation form */
+.task-section {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 24px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+#task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#task-form input,
+#task-form select,
+#task-form button {
+    padding: 10px;
+    font: inherit;
+}
+
+#task-form button {
+    background-color: #3849AB;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+#task-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
