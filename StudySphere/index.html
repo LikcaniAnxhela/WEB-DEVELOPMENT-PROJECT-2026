@@ -14,6 +14,29 @@
         <main>
             <h2>Welcome to StudySphere</h2>
             <p>Your student productivity platform.</p>
+            <section id="add-task">
+                <h2>Add a Study Task</h2>
+
+                <form id="task-form">no 
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name" name="task-name" required>
+
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+                
+                <label for="deadline">Deadline:</label>
+                <input type="date" id="deadline" name="deadline" required>
+
+                <label for="priority">Priority:</label>
+                <select id="priority" name="priority" required>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+            </form>
+            </section>
         </main>
 
         <footer>
