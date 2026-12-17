@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="StudySphere ERD" id="0">
+    <mxGraphModel dx="1212" dy="852" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=24;fontStyle=1;align=center;" value="StudySphere — Entity Relationship Diagram" vertex="1">
+          <mxGeometry height="40" width="1100" x="30" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="swimlane;html=1;startSize=36;horizontal=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#17365d;fontStyle=1;fontSize=16;rounded=0;" value="USERS" vertex="1">
+          <mxGeometry height="186" width="330" x="30" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="users0" parent="users" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="PK  user_id : INT AUTO_INCREMENT" vertex="1">
+          <mxGeometry height="30" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="users1" parent="users" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="name : VARCHAR(100) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="users2" parent="users" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="UQ  email : VARCHAR(150) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="users3" parent="users" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="password_hash : VARCHAR(255) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="users4" parent="users" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="created_at : TIMESTAMP DEFAULT CURRENT_TIMESTAMP" vertex="1">
+          <mxGeometry height="30" width="330" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects" parent="1" style="swimlane;html=1;startSize=36;horizontal=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#17365d;fontStyle=1;fontSize=16;rounded=0;" value="SUBJECTS" vertex="1">
+          <mxGeometry height="156" width="330" x="420" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects0" parent="subjects" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="PK  subject_id : INT AUTO_INCREMENT" vertex="1">
+          <mxGeometry height="30" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects1" parent="subjects" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="FK  user_id : INT NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects2" parent="subjects" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="subject_name : VARCHAR(100) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects3" parent="subjects" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="created_at : TIMESTAMP DEFAULT CURRENT_TIMESTAMP" vertex="1">
+          <mxGeometry height="30" width="330" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks" parent="1" style="swimlane;html=1;startSize=36;horizontal=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#17365d;fontStyle=1;fontSize=16;rounded=0;" value="TASKS" vertex="1">
+          <mxGeometry height="336" width="330" x="810" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks0" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="PK  task_id : INT AUTO_INCREMENT" vertex="1">
+          <mxGeometry height="30" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks1" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="FK  subject_id : INT NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks2" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="title : VARCHAR(150) NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks3" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="description : TEXT" vertex="1">
+          <mxGeometry height="30" width="330" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks4" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="deadline : DATE NOT NULL" vertex="1">
+          <mxGeometry height="30" width="330" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks5" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="priority : ENUM(&#39;Low&#39;,&#39;Medium&#39;,&#39;High&#39;)" vertex="1">
+          <mxGeometry height="30" width="330" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks6" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="DEFAULT Medium" vertex="1">
+          <mxGeometry height="30" width="330" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks7" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="status : ENUM(&#39;Pending&#39;,&#39;In Progress&#39;,&#39;Completed&#39;)" vertex="1">
+          <mxGeometry height="30" width="330" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks8" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="DEFAULT Pending" vertex="1">
+          <mxGeometry height="30" width="330" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks9" parent="tasks" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#202124;whiteSpace=wrap;overflow=hidden;" value="created_at : TIMESTAMP DEFAULT CURRENT_TIMESTAMP" vertex="1">
+          <mxGeometry height="30" width="330" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="userssubjects" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeWidth=2;exitX=1;exitY=0.15;entryX=0;entryY=0.15;" target="subjects">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="subjectstasks" edge="1" parent="1" source="subjects" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeWidth=2;exitX=1;exitY=0.15;entryX=0;entryY=0.15;" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;whiteSpace=wrap;" value="PK = Primary Key    •    FK = Foreign Key    •    UQ = Unique&lt;br&gt;Each subject belongs to exactly one user; each task belongs to exactly one subject.&lt;br&gt;Both foreign keys use ON DELETE CASCADE." vertex="1">
+          <mxGeometry height="85" width="1100" x="30" y="490" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
