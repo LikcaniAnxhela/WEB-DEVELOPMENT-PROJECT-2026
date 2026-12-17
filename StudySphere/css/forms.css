@@ -1,0 +1,87 @@
+
+#login,
+#register,
+#add-task,
+#edit-task {
+    width: 100%;
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--surface-color);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+#login h2,
+#register h2,
+#add-task h2,
+#edit-task h2 {
+    color: var(--primary-color);
+    text-align: center;
+}
+
+#login > p,
+#register > p,
+#add-task > p,
+#edit-task > p {
+    text-align: center;
+    color: var(--muted-color);
+}
+
+#login-form,
+#register-form,
+#task-form,
+#edit-task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font: inherit;
+    background-color: white;
+}
+
+form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form button {
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: var(--primary-dark);
+}
+
+form a {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #login,
+    #register,
+    #add-task,
+    #edit-task {
+        padding: 22px;
+    }
+}

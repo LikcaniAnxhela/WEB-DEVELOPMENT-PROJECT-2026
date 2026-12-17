@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySphere | Add Task</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>StudySphere</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tasks.html">My Tasks</a>
+            <a href="add-task.html">Add Task</a>
+            <a href="index.html">Log Out</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="add-task">
+            <h2>Add a New Task</h2>
+            <p>Enter the details of your assignment or study activity.</p>
+
+            <form id="task-form">
+
+                <label for="task-name">Task Name</label>
+                <input
+                    type="text"
+                    id="task-name"
+                    name="task-name"
+                    placeholder="Enter task name"
+                    required
+                >
+
+                <label for="subject">Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter subject"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe your task"
+                ></textarea>
+
+                <label for="deadline">Deadline</label>
+                <input
+                    type="date"
+                    id="deadline"
+                    name="deadline"
+                    required
+                >
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Pending" selected>Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit">Save Task</button>
+
+                <a href="tasks.html">Cancel</a>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudySphere 2026</p>
+    </footer>
+<script src="js/app.js"></script>
+</body>
+</html>

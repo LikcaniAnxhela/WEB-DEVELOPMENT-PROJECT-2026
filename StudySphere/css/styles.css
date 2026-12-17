@@ -1,46 +1,51 @@
-*{
+
+:root {
+    --primary-color: #3849AB;
+    --primary-dark: #283593;
+    --background-color: #F5F6FA;
+    --surface-color: #FFFFFF;
+    --text-color: #333333;
+    --muted-color: #777777;
+    --border-color: #DDDFE7;
+    --success-color: #2E7D32;
+    --danger-color: #C62828;
+}
+
+* {
     box-sizing: border-box;
 }
-body{
+
+body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background-color: #F5F5F5;
-    color: #333;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
 }
 
-header{
-    background-color: #3849AB;
-    color: white;
-    padding: 20px;
-    text-align: center;
+h1, h2, h3, h4, p {
+    margin-top: 0;
 }
 
-main{
-    padding: 30px;
-    text-align: center;
+a {
+    color: var(--primary-color);
+    text-decoration: none;
 }
 
-footer{
-    background-color: #E8EAF6;
-    text-align: center;
-    padding: 15px;
+a:hover {
+    text-decoration: underline;
 }
 
-#add-task{
-   max-width: 500px;
-    margin: 30px auto;
-    padding: 20px;
-    background-color: white;
-    border-radius: 8px; 
-}
-#task-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
-#task-form input,
-#task-form select,
-#task-form button {
-    padding: 10px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #91A4FF;
+    outline-offset: 2px;
 }

@@ -1,0 +1,82 @@
+
+#my-tasks > h2 {
+    color: var(--primary-color);
+}
+
+#my-tasks > a {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+#task-filters,
+#task-list {
+    background-color: var(--surface-color);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+#task-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#task-filters h3 {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+#task-filters select,
+#task-filters input {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font: inherit;
+}
+
+#task-filters button,
+#task-list button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#task-filters button:hover,
+#task-list button:hover {
+    background-color: var(--primary-dark);
+}
+
+#task-list {
+    overflow-x: auto;
+}
+
+#task-list table {
+    min-width: 700px;
+}
+
+#task-list td a {
+    margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+    #task-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #task-filters select,
+    #task-filters input,
+    #task-filters button {
+        width: 100%;
+    }
+}
