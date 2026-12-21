@@ -1,16 +1,122 @@
 
+/* ==============================
+   DASHBOARD GENERAL
+============================== */
+
 #dashboard > h2 {
     color: var(--primary-color);
 }
 
 #progress-overview,
 #upcoming-tasks {
-    background-color: var(--surface-color);
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    background: #FFFFFF;
+    padding: 30px;
+    margin-top: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(56, 73, 171, 0.07);
+    border: 1px solid #ECEEFA;
 }
+
+#progress-overview > h3,
+#upcoming-tasks > h3 {
+    color: #283593;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    color: #8589A3;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* ==============================
+   WELCOME BANNER
+============================== */
+
+.welcome-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 42px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #3849AB, #7886D8);
+    box-shadow: 0 10px 25px rgba(56, 73, 171, 0.18);
+}
+
+.welcome-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 12px;
+}
+
+.welcome-banner h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+.start-button {
+    display: inline-block;
+    background: white;
+    color: #3849AB;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.start-button:hover {
+    background: #F0F1FF;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.welcome-decoration {
+    font-size: 90px;
+    opacity: 0.9;
+}
+
+/* ==============================
+   MOTIVATION SECTION
+============================== */
+
+.motivation {
+    background: #FFF3F7;
+    border: 1px solid #F9E1EA;
+    padding: 20px 25px;
+    margin-top: 22px;
+    border-radius: 15px;
+}
+
+.motivation span {
+    display: block;
+    color: #B45D7B;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.motivation p {
+    color: #765666;
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* ==============================
+   STATISTICS CARDS
+============================== */
 
 .dashboard-stats {
     display: grid;
@@ -19,59 +125,195 @@
 }
 
 .stat-card {
-    background-color: #E8EAF6;
-    padding: 20px;
-    border-radius: 8px;
+    background: #F8F8FF;
+    border: 1px solid #ECEEFA;
+    padding: 24px 16px;
+    border-radius: 15px;
     text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(56, 73, 171, 0.10);
+}
+
+.stat-card > span {
+    font-size: 25px;
 }
 
 .stat-card h4 {
-    margin-bottom: 10px;
-    color: var(--muted-color);
+    margin: 10px 0;
+    color: #8589A3;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .stat-card p {
     margin: 0;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    color: var(--primary-color);
+    color: #3849AB;
+}
+
+/* ==============================
+   PROGRESS BAR
+============================== */
+
+.progress-section {
+    margin-top: 30px;
+    padding: 24px;
+    background: #F8F8FF;
+    border: 1px solid #ECEEFA;
+    border-radius: 15px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.progress-heading h3 {
+    margin: 0 0 5px;
+    color: #3849AB;
+    font-size: 17px;
+}
+
+.progress-heading p {
+    margin: 0;
+    color: #8589A3;
+    font-size: 13px;
+}
+
+#progress-percentage {
+    color: #3849AB;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #E5E7F5;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #3849AB, #E99AB5);
+    border-radius: 30px;
+    transition: width 0.6s ease;
+}
+
+#progress-text {
+    margin: 12px 0 0;
+    color: #8589A3;
+    font-size: 13px;
+}
+
+/* ==============================
+   UPCOMING TASKS TABLE
+============================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
-    background-color: white;
+    background: white;
 }
 
 th,
 td {
-    padding: 13px;
+    padding: 15px;
     text-align: left;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid #ECEEFA;
+    font-size: 14px;
 }
 
 th {
-    background-color: #E8EAF6;
-    color: var(--primary-dark);
+    background: #F3F4FC;
+    color: #3849AB;
+    font-weight: 700;
 }
 
-@media (max-width: 800px) {
+td {
+    color: #555A70;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #F9F9FF;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
     .dashboard-stats {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    #upcoming-tasks {
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 600px;
+    .welcome-banner {
+        padding: 30px;
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 600px) {
+    #progress-overview,
+    #upcoming-tasks {
+        padding: 20px;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 25px;
+    }
+
+    .welcome-decoration {
+        font-size: 55px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px 10px;
+    }
+
+    .stat-card p {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .welcome-decoration {
+        display: none;
+    }
+
     .dashboard-stats {
         grid-template-columns: 1fr;
+    }
+
+    .progress-heading {
+        align-items: flex-start;
     }
 }

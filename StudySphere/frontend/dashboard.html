@@ -10,53 +10,112 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>StudySphere</h1>
-        <nav aria-label="Main navigation">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="tasks.html">My Tasks</a>
-            <a href="add-task.html">Add Task</a>
-            <a href="index.html">Log Out</a>
-        </nav>
-    </header>
+<header>
+    <h1>StudySphere ✦</h1>
+    <nav aria-label="Main navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tasks.html">My Tasks</a>
+        <a href="add-task.html">Add Task</a>
+        <a href="index.html">Log Out</a>
+    </nav>
+</header>
 
-    <main>
-        <section id="dashboard">
-            <h2>Welcome to StudySphere</h2>
-            <p>Here is an overview of your study progress.</p>
+<main>
+    <section id="dashboard">
 
-            <section id="progress-overview">
-                <h3>Your Progress</h3>
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-label">YOUR PERSONAL STUDY SPACE ✨</span>
+                <h2 id="welcome-message">Hello, Student! 👋</h2>
+                <p>Every small step brings you closer to your goals.</p>
+                <a class="start-button" href="add-task.html">+ Add a New Task</a>
+            </div>
 
-                <div class="dashboard-stats">
-                    <article class="stat-card">
-                        <h4>Total Tasks</h4>
-                        <p>12</p>
-                    </article>
+            <div class="welcome-decoration">
+                <img
+                    src="images/PR1.png"
+                    alt="Cozy pastel StudySphere workspace"
+                    style="width: 230px; max-width: 100%; height: auto; border-radius: 18px; object-fit: cover;"
+                >
+            </div>
+        </section>
 
-                    <article class="stat-card">
-                        <h4>Pending Tasks</h4>
-                        <p>5</p>
-                    </article>
+        <!-- MOTIVATIONAL MESSAGE -->
+        <section class="motivation">
+            <span>🌷 A little reminder</span>
+            <p>"You don't have to be perfect. You just have to keep going."</p>
+        </section>
 
-                    <article class="stat-card">
-                        <h4>Completed Tasks</h4>
-                        <p>7</p>
-                    </article>
+        <!-- TASK STATISTICS -->
+        <section id="progress-overview">
+            <h3>📊 Your Progress</h3>
+            <p class="section-subtitle">✨ Look how far you've come!</p>
 
-                    <article class="stat-card">
-                        <h4>Completion Rate</h4>
-                        <p>58%</p>
-                    </article>
+            <div class="dashboard-stats">
+
+                <article class="stat-card">
+                    <span>📋</span>
+                    <h4>Total Tasks</h4>
+                    <p>0</p>
+                </article>
+
+                <article class="stat-card">
+                    <span>⏳</span>
+                    <h4>Pending Tasks</h4>
+                    <p>0</p>
+                </article>
+
+                <article class="stat-card">
+                    <span>🎯</span>
+                    <h4>Completed Tasks</h4>
+                    <p>0</p>
+                </article>
+
+                <article class="stat-card">
+                    <span>⭐</span>
+                    <h4>Completion Rate</h4>
+                    <p>0%</p>
+                </article>
+
+            </div>
+
+            <!-- OVERALL PROGRESS BAR -->
+            <div class="progress-section">
+                <div class="progress-heading">
+                    <div>
+                        <h3>🏆 Overall Completion</h3>
+                        <p>💜 Keep going! Every task counts.</p>
+                    </div>
+
+                    <span id="progress-percentage">0%</span>
                 </div>
-            </section>
 
-            <section id="upcoming-tasks">
-                <h3>Upcoming Deadlines</h3>
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Task completion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="progress-bar"
+                >
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
 
+                <p id="progress-text">0 of 0 tasks completed</p>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING DEADLINES -->
+        <section id="upcoming-tasks">
+            <h3>📅 Upcoming Deadlines</h3>
+            <p class="section-subtitle">🌸 Stay organized and one step ahead.</p>
+
+            <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
@@ -70,29 +129,21 @@
 
                     <tbody>
                         <tr>
-                            <td>HTML Assignment</td>
-                            <td>Web Development</td>
-                            <td>2026-12-20</td>
-                            <td>High</td>
-                            <td>Pending</td>
-                        </tr>
-
-                        <tr>
-                            <td>Database Project</td>
-                            <td>Database Systems</td>
-                            <td>2026-12-23</td>
-                            <td>Medium</td>
-                            <td>In Progress</td>
+                            <td colspan="5">Loading tasks...</td>
                         </tr>
                     </tbody>
                 </table>
-            </section>
+            </div>
         </section>
-    </main>
 
-    <footer>
-        <p>StudySphere 2026</p>
-    </footer>
+    </section>
+</main>
+
+<footer>
+    <p>StudySphere © 2026 · Your journey, your progress. 💜</p>
+</footer>
+
 <script src="js/app.js"></script>
+
 </body>
 </html>
