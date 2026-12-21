@@ -3,6 +3,8 @@ const USERS_KEY = "studysphere_users";
 const SESSION_KEY = "studysphere_current_user";
 const TASKS_KEY = "studysphere_tasks_";
 
+// USER FUNCTIONS
+
 function getUsers() {
     return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
 }
@@ -70,7 +72,8 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// Protect pages that require a logged-in user.
+// PAGE PROTECTION
+
 const page = window.location.pathname.split("/").pop();
 
 if (
@@ -81,6 +84,7 @@ if (
 }
 
 // REGISTRATION
+
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
@@ -120,6 +124,7 @@ if (registerForm) {
 }
 
 // LOGIN
+
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
@@ -149,6 +154,7 @@ if (loginForm) {
 }
 
 // LOG OUT
+
 document.querySelectorAll('a[href="index.html"]').forEach(link => {
     if (page !== "index.html") {
         link.addEventListener("click", event => {
@@ -160,6 +166,7 @@ document.querySelectorAll('a[href="index.html"]').forEach(link => {
 });
 
 // ADD TASK
+
 const taskForm = document.getElementById("task-form");
 
 if (taskForm) {
@@ -185,6 +192,7 @@ if (taskForm) {
 }
 
 // EDIT TASK
+
 const editTaskForm = document.getElementById("edit-task-form");
 
 if (editTaskForm) {
@@ -219,6 +227,7 @@ if (editTaskForm) {
 }
 
 // TASK LIST AND FILTERS
+
 const tasksTableBody = document.getElementById("tasks-table-body");
 
 if (tasksTableBody) {
@@ -298,15 +307,42 @@ if (tasksTableBody) {
 }
 
 // DASHBOARD
+
 const dashboard = document.getElementById("dashboard");
 
 if (dashboard) {
+
+    // PERSONALIZED GREETING
+
+    const currentEmail = getCurrentUser();
+
+    const currentUser = getUsers().find(
+        user => user.email === currentEmail
+    );
+
+    const welcomeMessage = document.getElementById("welcome-message");
+
+    if (welcomeMessage && currentUser) {
+        welcomeMessage.textContent = `Hello, ${currentUser.name}! 👋`;
+    }
+
+    // TASK STATISTICS
+
     const tasks = getTasks();
 
     const total = tasks.length;
-    const completed = tasks.filter(task => task.status === "Completed").length;
-    const pending = tasks.filter(task => task.status !== "Completed").length;
-    const rate = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    const completed = tasks.filter(
+        task => task.status === "Completed"
+    ).length;
+
+    const pending = tasks.filter(
+        task => task.status !== "Completed"
+    ).length;
+
+    const rate = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
 
     const statistics = dashboard.querySelectorAll(".stat-card p");
 
@@ -316,6 +352,32 @@ if (dashboard) {
         statistics[2].textContent = completed;
         statistics[3].textContent = rate + "%";
     }
+
+    // LIVE PROGRESS BAR
+
+    const progressFill = document.getElementById("progress-fill");
+    const progressPercentage = document.getElementById("progress-percentage");
+    const progressText = document.getElementById("progress-text");
+    const progressBar = document.getElementById("progress-bar");
+
+    if (progressFill) {
+        progressFill.style.width = rate + "%";
+    }
+
+    if (progressPercentage) {
+        progressPercentage.textContent = rate + "%";
+    }
+
+    if (progressText) {
+        progressText.textContent =
+            `${completed} of ${total} tasks completed`;
+    }
+
+    if (progressBar) {
+        progressBar.setAttribute("aria-valuenow", rate);
+    }
+
+    // UPCOMING TASKS
 
     const upcomingBody = document.querySelector("#upcoming-tasks tbody");
 
@@ -329,7 +391,7 @@ if (dashboard) {
 
         if (upcomingTasks.length === 0) {
             upcomingBody.innerHTML =
-                '<tr><td colspan="5">No upcoming tasks.</td></tr>';
+                '<tr><td colspan="5">You are all caught up! No upcoming tasks. 🎉</td></tr>';
         } else {
             upcomingTasks.forEach(task => {
                 const row = document.createElement("tr");
